@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Quem Somos - Gol de Placa{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h1 class="text-center mb-5 text-primary fw-bold">Quem Somos</h1>
+
+    <!-- HISTÓRIA + FOTO DA QUADRA -->
+    <div class="row align-items-center mb-5">
+        <div class="col-lg-6">
+            <img src="https://via.placeholder.com/800x500/198754/ffffff?text=Quadra+Gol+de+Placa" 
+                 class="img-fluid rounded shadow" alt="Nossa quadra">
+            <small class="text-muted d-block text-center mt-2">Quadra coberta com piso profissional</small>
+        </div>
+        <div class="col-lg-6">
+            <h2 class="text-primary">Nossa História</h2>
+            <p class="lead">
+                A <strong>Escolinha de Futsal Gol de Placa</strong> nasceu em 2020 do sonho de transformar vidas através do esporte.
+            </p>
+            <p>
+                Começamos com apenas 12 alunos e uma quadra emprestada. Hoje, mais de 150 crianças e adolescentes passam por aqui todos os meses, 
+                aprendendo não só futsal, mas respeito, disciplina, trabalho em equipe e superação.
+            </p>
+            <p>
+                Nosso lema é simples: <strong>“Todo mundo pode dar um gol de placa na vida”</strong>.
+            </p>
+        </div>
+    </div>
+
+    <hr class="my-5">
+
+    <!-- MISSÃO / VISÃO / VALORES -->
+    <div class="row text-center mb-5">
+        <div class="col-md-4 mb-4">
+            <div class="bg-primary text-white rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 100px; height: 100px;">
+                <h2 class="mb-0">🎯</h2>
+            </div>
+            <h4>Missão</h4>
+            <p>Formar cidadãos e atletas através do futsal, com metodologia séria e ambiente acolhedor.</p>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="bg-success text-white rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 100px; height: 100px;">
+                <h2 class="mb-0">👀</h2>
+            </div>
+            <h4>Visão</h4>
+            <p>Ser referência em formação de base no futsal da região até 2030.</p>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="bg-warning text-dark rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 100px; height: 100px;">
+                <h2 class="mb-0">❤️</h2>
+            </div>
+            <h4>Valores</h4>
+            <p>Respeito • Disciplina • Paixão • União • Superação</p>
+        </div>
+    </div>
+
+    <hr class="my-5">
+
+    <!-- PROFESSORES -->
+    <h2 class="text-center text-primary mb-5">Nossos Professores</h2>
+    <div class="row">
+        <div class="col-md-3 mb-4 text-center">
+            <img src="https://via.placeholder.com/150/4CAF50/ffffff?text=Prof+Lucas" 
+                 class="rounded-circle mb-3" width="150" height="150" alt="Prof. Lucas">
+            <h5>Prof. Lucas</h5>
+            <small class="text-muted">Coordenador • Iniciante</small>
+        </div>
+
+        <div class="col-md-3 mb-4 text-center">
+            <img src="https://via.placeholder.com/150/2196F3/ffffff?text=Prof+Thiago" 
+                 class="rounded-circle mb-3" width="150" height="150" alt="Prof. Thiago">
+            <h5>Prof. Thiago</h5>
+            <small class="text-muted">Pré-Mirim</small>
+        </div>
+
+        <div class="col-md-3 mb-4 text-center">
+            <img src="https://via.placeholder.com/150/FF9800/ffffff?text=Prof+Marcos" 
+                 class="rounded-circle mb-3" width="150" height="150" alt="Prof. Marcos">
+            <h5>Prof. Marcos</h5>
+            <small class="text-muted">Mirim</small>
+        </div>
+
+        <div class="col-md-3 mb-4 text-center">
+            <img src="https://via.placeholder.com/150/F44336/ffffff?text=Prof+Diego" 
+                 class="rounded-circle mb-3" width="150" height="150" alt="Prof. Diego">
+            <h5>Prof. Diego</h5>
+            <small class="text-muted">Infantil • Ex-atleta profissional</small>
+        </div>
+    </div>
+
+    <div class="text-center mt-5">
+        <a href="/contato" class="btn btn-primary btn-lg">Faça parte da nossa família!</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Nova Notícia - Admin{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h1 class="text-primary mb-4">Publicar Nova Notícia</h1>
+    
+    <div class="row">
+        <div class="col-lg-9">
+            <div class="card shadow">
+                <div class="card-body">
+                    <form method="POST" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <label class="form-label">Título da notícia</label>
+                            <input type="text" name="titulo" class="form-control form-control-lg" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Foto principal (opcional)</label>
+                            <input type="file" name="imagem" class="form-control" accept="image/*">
+                            <small class="text-muted">Formatos: JPG, PNG, WEBP • Máximo 5MB</small>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label">Conteúdo da notícia</label>
+                            <textarea name="conteudo" rows="12" class="form-control" required 
+                                      placeholder="Conte tudo: placar, quem fez gol, melhor em campo, recado dos pais..."></textarea>
+                        </div>
+                        
+                        <div class="d-flex gap-3">
+                            <button type="submit" class="btn btn-success btn-lg px-5">Publicar Notícia</button>
+                            <a href="{{ url_for('admin_painel') }}" class="btn btn-secondary btn-lg">Voltar ao painel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-3">
+            <div class="card bg-light">
+                <div class="card-body">
+                    <h5>Dicas rápidas</h5>
+                    <ul class="small">
+                        <li>Use títulos chamativos</li>
+                        <li>Coloque foto do jogo (pais amam!)</li>
+                        <li>Escreva com emoção!</li>
+                        <li>Pode usar <strong>negrito</strong> e <em>itálico</em></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

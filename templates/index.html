@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+{% block title %}Início - Escolinha Gol de Placa{% endblock %}
+
+{% block content %}
+<section class="text-white position-relative" 
+         style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.85)), 
+                url('https://images.unsplash.com/photo-1627624829469-638ea88f055b?w=2400&q=85') center/cover no-repeat fixed;
+                min-height: 80vh;          
+                display: flex;
+                align-items: flex-start;
+                padding-top: 120px;         /* topo já perfeito */
+                padding-bottom: 40px;">     
+
+    <div class="container">
+        <div class="row justify-content-center justify-content-lg-start text-center text-lg-start">
+            <div class="col-lg-10 col-xl-8">
+                
+                <h1 class="display-1 fw-bold mb-3 lh-1">
+                    Seu Filho Pode Ser o<br>
+                    <span class="text-warning">Próximo Craque!</span>
+                </h1>
+                
+                <p class="lead fs-2 mb-4 opacity-95">
+                    150+ alunos formados • 5 anos de conquistas • Turmas lotadas, vagas limitadas!
+                </p>
+
+                <div class="d-flex flex-column flex-sm-row gap-4 justify-content-center justify-content-lg-start mb-4">
+                    <a href="https://wa.me/5511987654321?text=Oi!%20Quero%20matricular%20meu%20filho%20na%20Gol%20de%20Placa"
+                       class="btn btn-warning btn-lg px-5 py-3 fw-bold fs-4 shadow-lg">
+                        MATRICULAR AGORA (WhatsApp)
+                    </a>
+                    <a href="/horarios" class="btn btn-outline-light btn-lg px-5 py-3 fs-4 shadow">
+                        Ver Horários
+                    </a>
+                </div>
+
+                <!-- NÚMEROS DE IMPACTO (agora bem pertinho do botão) -->
+                <div class="row g-4 text-center text-lg-start">
+                    <div class="col-4">
+                        <h2 class="display-3 fw-bold text-warning mb-1">5</h2>
+                        <p class="fs-4 mb-0">Anos de História</p>
+                    </div>
+                    <div class="col-4">
+                        <h2 class="display-3 fw-bold text-warning mb-1">150+</h2>
+                        <p class="fs-4 mb-0">Alunos Ativos</p>
+                    </div>
+                    <div class="col-4">
+                        <h2 class="display-3 fw-bold text-warning mb-1">20+</h2>
+                        <p class="fs-4 mb-0">Troféus Conquistados</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- CARROSSEL TURBINADO (mais slides, legendas motivacionais como no Futura) -->
+<section class="my-5">
+    <div class="container">
+        <h2 class="text-center text-primary mb-5 fw-bold">Nossos Momentos Épicos ⚽</h2>
+        
+        <div id="carrosselEpico" class="carousel slide shadow-lg rounded-4 overflow-hidden" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carrosselEpico" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#carrosselEpico" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#carrosselEpico" data-bs-slide-to="2"></button>
+                <button type="button" data-bs-target="#carrosselEpico" data-bs-slide-to="3"></button>
+                <button type="button" data-bs-target="#carrosselEpico" data-bs-slide-to="4"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="https://via.placeholder.com/1200x600/4CAF50/ffffff?text=Goleada+Histórica" class="d-block w-100" style="height: 500px; object-fit: cover;" alt="Goleada">
+                    <div class="carousel-caption d-none d-md-block start-0 translate-middle-y bg-dark bg-opacity-80 rounded p-4">
+                        <h3 class="text-warning">Goleada 8x2!</h3>
+                        <p>Infantil domina o clássico local. Seu filho na próxima vitória?</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://via.placeholder.com/1200x600/2196F3/ffffff?text=Campeões+Invictos" class="d-block w-100" style="height: 500px; object-fit: cover;" alt="Troféu">
+                    <div class="carousel-caption d-none d-md-block start-0 translate-middle-y bg-dark bg-opacity-80 rounded p-4">
+                        <h3 class="text-warning">Campeões Invictos!</h3>
+                        <p>Torneio de Verão 2025: onde os sonhos viram realidade.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://via.placeholder.com/1200x600/FF9800/ffffff?text=Treino+com+Prof" class="d-block w-100" style="height: 500px; object-fit: cover;" alt="Treino">
+                    <div class="carousel-caption d-none d-md-block start-0 translate-middle-y bg-dark bg-opacity-80 rounded p-4">
+                        <h3 class="text-warning">Treino Intenso</h3>
+                        <p>Prof. Diego (ex-pro) ensinando os segredos do futsal.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://via.placeholder.com/1200x600/F44336/ffffff?text=Festa+dos+Alunos" class="d-block w-100" style="height: 500px; object-fit: cover;" alt="Festa">
+                    <div class="carousel-caption d-none d-md-block start-0 translate-middle-y bg-dark bg-opacity-80 rounded p-4">
+                        <h3 class="text-warning">Família Gol de Placa</h3>
+                        <p>Confraternização: sorrisos que duram pra sempre.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://via.placeholder.com/1200x600/9C27B0/ffffff?text=Alunos+Felizes" class="d-block w-100" style="height: 500px; object-fit: cover;" alt="Alunos">
+                    <div class="carousel-caption d-none d-md-block start-0 translate-middle-y bg-dark bg-opacity-80 rounded p-4">
+                        <h3 class="text-warning">Mais que Futsal</h3>
+                        <p>Amizade, disciplina e paixão. Junte-se a nós!</p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev text-dark" type="button" data-bs-target="#carrosselEpico" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next text-dark" type="button" data-bs-target="#carrosselEpico" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- CARDS DE AÇÃO (mais fortes, com ícones como no Futura) -->
+<section class="container my-5">
+    <div class="row text-center g-4">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-lg hover-shadow">
+                <div class="card-body">
+                    <div class="bg-primary text-white rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/><path d="M8 4a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7A.5.5 0 0 1 8 4z"/></svg>
+                    </div>
+                    <h3 class="text-primary">Horários Flexíveis</h3>
+                    <p>De 5 a 17 anos • Segunda a sábado • Vagas limitadas!</p>
+                    <a href="/horarios" class="btn btn-primary">Confira Agora</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-lg hover-shadow">
+                <div class="card-body">
+                    <div class="bg-success text-white rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" viewBox="0 0 16 16"><path d="M11 6.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 0 1h-1a.5.5 0 0 1-.5-.5zm-1 0a.5.5 0 0 1 .5.5h1a.5.5 0 0 1 0 1h-1a.5.5 0 0 1-.5-.5zm-3 0a.5.5 0 0 1 .5.5h1a.5.5 0 0 1 0 1h-1a.5.5 0 0 1-.5-.5zm-3 0a.5.5 0 0 1 .5.5h1a.5.5 0 0 1 0 1h-1a.5.5 0 0 1-.5-.5z"/></svg>
+                    </div>
+                    <h3 class="text-success">Equipe de Elite</h3>
+                    <p>Professores experientes • Metodologia aprovada • Foco em valores</p>
+                    <a href="/quem-somos" class="btn btn-success">Conheça a Equipe</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-lg hover-shadow">
+                <div class="card-body">
+                    <div class="bg-warning text-dark rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" viewBox="0 0 16 16"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 4 10 6 10zm0-7c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zm1 7h-2a1 1 0 0 1 0-2h2a1 1 0 0 1 0 2z"/></svg>
+                    </div>
+                    <h3 class="text-warning">Fale Conosco</h3>
+                    <p>WhatsApp 24h • Endereço central • Dúvidas? Resolvemos na hora!</p>
+                    <a href="/contato" class="btn btn-warning">Enviar Mensagem</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- NOVA SEÇÃO: DEPOIMENTOS (inspiração no social proof do Futura) -->
+<section class="bg-light py-5">
+    <div class="container">
+        <h2 class="text-center text-primary mb-5 fw-bold">O Que Nossos Pais Dizem</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <img src="https://via.placeholder.com/80/4CAF50/ffffff?text=JP" class="rounded-circle mb-3 mx-auto" width="80" height="80">
+                        <p class="italic">"Meu filho de 9 anos mudou completamente! Mais disciplinado e confiante. Recomendo de olhos fechados!"</p>
+                        <h6 class="text-primary">João Paulo, pai do Pedro</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <img src="https://via.placeholder.com/80/2196F3/ffffff?text=MS" class="rounded-circle mb-3 mx-auto" width="80" height="80">
+                        <p class="italic">"Turmas pequenas, atenção individual. Vimos evolução em meses. Vale cada centavo!"</p>
+                        <h6 class="text-primary">Maria Silva, mãe da Sofia</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <img src="https://via.placeholder.com/80/FF9800/ffffff?text=RC" class="rounded-circle mb-3 mx-auto" width="80" height="80">
+                        <p class="italic">"Não é só futsal, é formação de caráter. Meu garoto ama as aulas!"</p>
+                        <h6 class="text-primary">Roberto Costa, pai do Lucas</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ÚLTIMAS NOTÍCIAS (mantém como está, mas com chamada mais forte) -->
+{% if noticias %}
+<section class="container my-5">
+    <h2 class="text-center text-primary mb-5 fw-bold">Notícias Recentes</h2>
+    <div class="row g-4">
+        {% for n in noticias %}
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                {% if n.imagem %}
+                <img src="/static/uploads/{{ n.imagem }}" class="card-img-top" style="height: 200px; object-fit: cover;">
+                {% else %}
+                <img src="https://via.placeholder.com/400x200/198754/ffffff?text=Notícia" class="card-img-top">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ n.titulo }}</h5>
+                    <p class="text-muted small">{{ n.data.strftime('%d/%m/%Y') }}</p>
+                    <p class="card-text">{{ n.conteudo|truncate(100)|safe }}</p>
+                    <a href="/noticia/{{ n.slug }}" class="btn btn-outline-primary">Ler Mais</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="text-center mt-4">
+        <a href="/noticias" class="btn btn-primary btn-lg">Todas as Notícias</a>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

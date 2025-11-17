@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Contato - Gol de Placa{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h1 class="text-center mb-5 text-primary fw-bold">Fale Conosco</h1>
+
+    <div class="row">
+        <!-- INFORMAÇÕES DE CONTATO -->
+        <div class="col-lg-5 mb-4">
+            <div class="card h-100 border-primary">
+                <div class="card-body">
+                    <h3 class="card-title text-primary">Informações</h3>
+                    
+                    <p class="mb-3">
+                        <strong>Endereço:</strong><br>
+                        Rua das Acácias, 321 - Jardim das Flores<br>
+                        São Paulo - SP
+                    </p>
+                    
+                    <p class="mb-3">
+                        <strong>WhatsApp:</strong><br>
+                        <a href="https://wa.me/5511999999999" target="_blank" class="btn btn-success btn-sm">
+                            (11) 99999-9999
+                        </a>
+                    </p>
+                    
+                    <p class="mb-3">
+                        <strong>Horário de atendimento:</strong><br>
+                        Seg à Sex: 16h às 21h<br>
+                        Sábado: 8h às 12h
+                    </p>
+                    
+                    <div class="ratio ratio-16x9 mt-4">
+                        <iframe src="https://www.google.com/maps/embed?pb=YOUR_LINK_AQUI" 
+                                allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FORMULÁRIO -->
+        <div class="col-lg-7">
+            <div class="card border-primary">
+                <div class="card-body">
+                    <h3 class="text-primary mb-4">Envie sua mensagem</h3>
+                    
+                    <form action="https://formspree.io/f/seu-email-aqui" method="POST">
+                        <div class="mb-3">
+                            <label class="form-label">Nome completo</label>
+                            <input type="text" name="nome" class="form-control" required>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Telefone / WhatsApp</label>
+                                <input type="tel" name="telefone" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">E-mail</label>
+                                <input type="email" name="email" class="form-control">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Mensagem</label>
+                            <textarea name="mensagem" rows="5" class="form-control" 
+                                      placeholder="Ex: Quero matricular meu filho de 9 anos na turma de terça e quinta..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            Enviar mensagem
+                        </button>
+                    </form>
+                    
+                    <small class="text-muted d-block mt-3">
+                        Você também pode falar direto no WhatsApp clicando no botão verde ao lado →
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

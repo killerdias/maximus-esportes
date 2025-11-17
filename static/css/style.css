@@ -1,0 +1,85 @@
+.minh-100vh {
+    min-height: 100vh;
+}
+.hero-section {
+    background-attachment: fixed; /* efeito parallax leve */
+}
+@media (max-width: 768px) {
+    .hero-section {
+        background-attachment: scroll;
+    }
+    .display-1 {
+        font-size: 3.5rem;
+    }
+}
+
+/* MATA QUALQUER MARGEM/PADDING QUE O BOOTSTRAP TENTAR COLOCAR */
+.hero-section,
+.hero-section * {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+/* Garante que o background cubra tudo */
+.hero-section {
+    left: 0 !important;
+    right: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+/* PALETA OFICIAL MAXIMUS ESPORTES */
+:root {
+    --maximus-verde: #00C853;        /* Verde vivo (principal) */
+    --maximus-verde-escuro: #00A843; /* Botões hover, navbar */
+    --maximus-verde-claro: #69F0AE;  /* Detalhes, hover suave */
+    --maximus-cinza: #212121;
+    --maximus-branco: #FFFFFF;
+}
+
+/* Navbar verde brabo */
+.navbar {
+    background-color: var(--maximus-verde-escuro) !important;
+}
+
+/* Botão WhatsApp (mantém verde original ou troca pra combinar) */
+.whatsapp-float,
+.btn-success {
+    background-color: var(--maximus-verde) !important;
+    border-color: var(--maximus-verde) !important;
+}
+.whatsapp-float:hover,
+.btn-success:hover {
+    background-color: var(--maximus-verde-escuro) !important;
+}
+
+/* Botão principal (era amarelo → agora verde) */
+.btn-warning,
+.btn-outline-light:hover {
+    background-color: var(--maximus-verde) !important;
+    border-color: var(--maximus-verde) !important;
+    color: white !important;
+}
+.btn-warning:hover {
+    background-color: var(--maximus-verde-escuro) !important;
+}
+
+/* Textos de destaque (era amarelo → agora verde claro) */
+.text-warning,
+.display-3.text-warning,
+h2.text-warning {
+    color: var(--maximus-verde-claro) !important;
+}
+
+/* Links do menu quando ativos */
+.nav-link.active,
+.nav-link:hover {
+    color: var(--maximus-verde-claro) !important;
+}
+
+/* Fundo do hero (overlay mais escuro pra destacar o verde) */
+.hero-section {
+    background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.9)), 
+                url('https://images.unsplash.com/photo-1627624829469-638ea88f055b?w=2400&q=85') center/cover no-repeat fixed !important;
+}

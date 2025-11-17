@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Escolinha de Futsal Gol de Placa{% endblock %} </title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Tema bonito (Flatly) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/flatly/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body { padding-top: 70px; }
+        .navbar { box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        footer { margin-top: 4rem; padding: 3rem 0; background: #222; color: #aaa; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+    <div class="container-fluid px-0">   <!-- MATA O PADDING LATERAL -->
+        <a class="navbar-brand fw-bold" href="/">Gol de Placa</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="/">Início</a></li>
+                <li class="nav-item"><a class="nav-link" href="/horarios">Horários</a></li>
+                <li class="nav-item"><a class="nav-link" href="/quem-somos">Quem Somos</a></li>
+                <li class="nav-item"><a class="nav-link" href="/noticias">Notícias</a></li>
+                <li class="nav-item"><a class="nav-link" href="/contato">Contato</a></li>
+
+                <!-- BOTÃO DE LOGIN ADMIN – SEMPRE VISÍVEL (discreto) -->
+                <li class="nav-item ms-3">
+                    {% if current_user.is_authenticated %}
+                        <div class="dropdown d-inline">
+                            <a class="nav-link text-warning fw-bold dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                Admin
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="{{ url_for('admin_painel') }}">Painel</a></li>
+                                <li><a class="dropdown-item" href="{{ url_for('admin_nova') }}">Nova Notícia</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-danger" href="{{ url_for('logout') }}">Sair</a></li>
+                            </ul>
+                        </div>
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="nav-link text-white" title="Área administrativa">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+                            </svg>
+                        </a>
+                    {% endif %}
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show mt-3">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+   <footer class="bg-dark text-white py-5 mt-auto">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <h5 class="text-warning fw-bold mb-3">Escolinha Gol de Placa</h5>
+                <p class="small">Formando atletas e cidadãos desde 2020. ⚽</p>
+                <div class="d-flex gap-2">
+                    <a href="#" class="text-white"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/></svg></a>
+                    <a href="#" class="text-white"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+                    <a href="#" class="text-white"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0H5.5a.5.5 0 0 1 0-1H8a.5.5 0 0 1 .5.5v2A1.5 1.5 0 0 1 6.5 4H2v1h4.5A1.5 1.5 0 0 1 8 3.5V2a.5.5 0 0 1 .5-.5h2.5a.5.5 0 0 1 0 1H9v1.5a.5.5 0 0 1-.5.5H5a.5.5 0 0 1-.5-.5V2H2V.5a.5.5 0 0 1 .5-.5H5V0zM.5 4a.5.5 0 0 0 0 1h3A1.5 1.5 0 0 1 5 4.5V6H.5V4zm0 2v5A1.5 1.5 0 0 0 2 13h12a1.5 1.5 0 0 0 1.5-1.5V6H.5zm12 7H2V8h12v5z"/></svg></a>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h5 class="text-warning fw-bold mb-3">Horários</h5>
+                <ul class="list-unstyled small">
+                    <li>Seg-Sex: 17h-21h</li>
+                    <li>Sáb: 8h-12h</li>
+                    <li><a href="/horarios" class="text-white">Ver tabela completa</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h5 class="text-warning fw-bold mb-3">Contato Rápido</h5>
+                <p class="small mb-1"><strong>WhatsApp:</strong> (11) 98765-4321</p>
+                <p class="small mb-1"><strong>E-mail:</strong> contato@goldeplaca.com</p>
+                <p class="small"><strong>Endereço:</strong> Rua das Acácias, 321<br>Jardim das Flores - SP</p>
+            </div>
+        </div>
+        <div class="col-12 mb-3">
+            <div class="ratio ratio-16x9">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.123456789!2d-46.652123!3d-23.562345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDMzJzQ0LjIiUyA0NsKwMzknMTIuMSJX!5e0!3m2!1spt-BR!2sbr!4v1234567890" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+        <hr class="bg-white opacity-25">
+        <div class="text-center small">
+            © 2025 Escolinha de Futsal Gol de Placa. Todos os direitos reservados. | Desenvolvido com ❤️
+        </div>
+    </div>
+</footer>
+
+
+
+    <a href="https://wa.me/5511999999999" 
+       target="_blank" 
+       class="whatsapp-float btn btn-success btn-lg rounded-circle shadow-lg d-flex align-items-center justify-content-center"
+       style="position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px; z-index: 1000;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="white" viewBox="0 0 16 16">
+            <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.778-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.133.034-.252-.016-.33-.065-.099-.445-.765-.612-.998-.133-.198-.266-.174-.366-.174-.1 0-.232.033-.314.166-.099.133-.38.646-.38 1.578 0 .931.68 1.828.779 1.956.099.133.934 1.964 2.298 2.754.84.49 1.364.693 1.855.836.49.144 1.03.11 1.416.066.386-.044 1.17-.478 1.335-.943.166-.465.166-.86.114-.943-.053-.1-.197-.148-.396-.248z"/>
+        </svg>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

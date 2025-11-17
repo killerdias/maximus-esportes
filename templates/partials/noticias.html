@@ -1,0 +1,59 @@
+<!-- templates/partials/noticias.html -->
+<section class="py-5 bg-light" id="noticias">
+    <div class="container">
+        <h2 class="text-center mb-5 display-5 fw-bold text-primary">
+            Últimas Notícias
+        </h2>
+
+        {% if notícias %}
+            <div class="row g-4">
+                {# Se for objeto paginado (tem .items) #}
+                {% if notícias.items is defined %}
+                    {% for noticia in notícias.items %}
+                        {% include 'partials/_noticia_card.html' with context %}
+                    {% endfor %}
+
+                {# Se for lista simples (sem paginação) #}
+                {% else %}
+                    {% for noticia in notícias %}
+                        {% include 'partials/_noticia_card.html' with context %}
+                    {% endfor %}
+                {% endif %}
+            </div>
+
+            {# Paginação só aparece se tiver objeto paginado #}
+            {% if notícias.pages and notícias.pages > 1 %}
+            <nav class="mt-5">
+                <ul class="pagination justify-content-center">
+                    {% if notícias.has_prev %}
+                        <li class="page-item">
+                            <a class="page-link" href="?página={{ notícias.prev_num }}">Anterior</a>
+                        </li>
+                    {% else %}
+                        <li class="page-item disabled"><span class="page-link">Anterior</span></li>
+                    {% endif %}
+
+                    {% for p in range(1, notícias.pages + 1) %}
+                        <li class="page-item {% if p == notícias.page %}active{% endif %}">
+                            <a class="page-link" href="?página={{ p }}">{{ p }}</a>
+                        </li>
+                    {% endfor %}
+
+                    {% if notícias.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="?página={{ notícias.next_num }}">Próximo</a>
+                        </li>
+                    {% else %}
+                        <li class="page-item disabled"><span class="page-link">Próximo</span></li>
+                    {% endif %}
+                </ul>
+            </nav>
+            {% endif %}
+
+        {% else %}
+            <div class="text-center py-5">
+                <p class="lead text-muted">Ainda não temos notícias publicadas.</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
